@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: configServer
+
+  profiles:
+    #active: native
+    active: git
+  cloud:
+    config:
+      server:
+        #native:
+          #search-locations: "classpath:/config"
+          #search-locations:file///C:/soa/config-repo
+        git:
+          uri: https://github.com/maram-bouagina/config-repo-soa
+          default-label: main
+          clone-on-start: true
+
+server:
+  port: 9999
